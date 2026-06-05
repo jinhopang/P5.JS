@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>P5.JS 과제 모음</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+  <header>
+    <h1>P5.JS 과제 모음</h1>
+    <p>과제 1부터 과제 4까지의 P5.JS 과제를 한 페이지에서 확인할 수 있습니다.</p>
+  </header>
+
+  <main id="projects">
+
+    <div class="cell" onclick="selectProject(this)">
+      <div class="label">과제 1 | 정적 추상화</div>
+      <iframe src="Project1/index.html"></iframe>
+    </div>
+
+    <div class="cell" onclick="selectProject(this)">
+      <div class="label">과제 4 | 동적 추상화</div>
+      <iframe src="Project4/index.html"></iframe>
+    </div>
+
+    <div class="cell" onclick="selectProject(this)">
+      <div class="label">과제 2 | 정적 캐릭터</div>
+      <iframe src="Project2/index.html"></iframe>
+    </div>
+
+    <div class="cell" onclick="selectProject(this)">
+      <div class="label">과제 3 | 동적 캐릭터</div>
+      <iframe src="Project3/index.html"></iframe>
+    </div>
+
+  </main>
+
+  <footer>
+    p5.js를 활용한 정적 작품과 동적 작품 포트폴리오
+  </footer>
+
+  <script>
+    function selectProject(clickedCell) {
+      const projects = document.querySelector("#projects");
+      const cells = document.querySelectorAll(".cell");
+
+      projects.classList.add("selected-mode");
+
+      cells.forEach(function(cell) {
+        cell.classList.remove("active");
+        cell.classList.add("small");
+      });
+
+      clickedCell.classList.remove("small");
+      clickedCell.classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
+ 
